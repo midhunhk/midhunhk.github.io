@@ -123,6 +123,4 @@ The `lib-aeapps` project had its last major release in 2021 and been in a Beta f
 
 ## What's next
 
-[TODO: What you plan to write about next. For example the much delayed part 2 of [UX in Movies](https://www.midhunhk.com/learning/2024/01/01/ux-in-movies-part-1/), and a year in review for 2025 and 2026 come December.]
-
 Hopefully the next post will not take two years. If you notice anything broken with the new design, do [drop me a note](https://www.midhunhk.com/#contact).
