@@ -5,7 +5,7 @@ category: Dev
 tags: [app, android]
 ---
 <div class="featured">
-  <img src="https://raw.githubusercontent.com/midhunhk/message-counter/gh-pages/resources/v4/page_header.png" alt="Message Counter 4" />
+  <img src="https://raw.githubusercontent.com/midhunhk/message-counter/master/docs/resources/v4/page_header.png" alt="Message Counter 4" />
 </div>
 
 September marks a Major milestone for a hobby Android app. What started as a proof of concept back in 2013 has now reached Version 4 
