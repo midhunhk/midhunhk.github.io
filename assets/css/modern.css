@@ -1074,6 +1074,31 @@ body { background: var(--mh-bg); color: var(--mh-text); }
     font-size: 1.05em;
     color: var(--mh-ink);
 }
+/* *Caption* written on the line right after an image: keeps the grey label
+   look from custom.css, as a box of its own under the image */
+.blog-article-content p:has(> img) > em {
+    display: inline-block;
+    margin-top: .5rem;
+    line-height: 1.2;
+}
+/* A paragraph that is only *italic text*: styled like a block quote */
+.blog-article-content p.mh-em-start:has(> .mh-em-end):has(> em:only-of-type) {
+    margin: 1.75rem 0;
+    padding: 1.25rem 1.5rem;
+    border-left: 4px solid var(--mh-blue);
+    border-radius: 0 var(--mh-radius-sm) var(--mh-radius-sm) 0;
+    background: rgba(19, 113, 221, .06);
+    font-family: var(--mh-serif);
+    font-size: 1.05em;
+    color: var(--mh-ink);
+}
+.blog-article-content p.mh-em-start:has(> .mh-em-end):has(> em:only-of-type) > em {
+    display: inline;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-size: inherit;
+}
 .blog-article-content pre,
 .blog-article-content .highlight { border-radius: var(--mh-radius-sm); }
 .blog-article-content code { border-radius: 6px; font-size: .85em; }

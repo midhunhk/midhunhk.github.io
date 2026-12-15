@@ -6,7 +6,12 @@ layout: default
   <div class="columns">
     <div class="column is-8">
       <article class="blog-article-content">
-        {{ content }}
+        {%- comment -%}
+          Mark paragraphs that start and/or end with an <em>, so CSS can tell a
+          paragraph that is only *italic text* (styled as a quote) from an
+          inline *label* followed by more text.
+        {%- endcomment -%}
+        {{ content | replace: '<p><em>', '<p class="mh-em-start"><em>' | replace: '</em></p>', '</em><span class="mh-em-end"></span></p>' }}
       </article>
 
       {% if page.previous or page.next %}
