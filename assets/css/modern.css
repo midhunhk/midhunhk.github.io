@@ -1334,3 +1334,15 @@ a.mh-interest:hover { transform: translateY(-4px); background: rgba(255, 255, 25
     .mh-about-intro__grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .mh-profile { position: static; max-width: 460px; }
 }
+
+/* ---------- Mid-article ad & Ko-fi support card ---------- */
+.blog-article-content .mh-ad--inline { margin: 2.5rem 0; }
+.mh-support {
+    display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap;
+    margin-top: 2.5rem; padding: 1.5rem 1.75rem;
+    border-radius: var(--mh-radius); background: var(--mh-ink); color: rgba(255, 255, 255, .75);
+}
+.mh-support__icon { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--mh-lime); color: var(--mh-ink); font-size: 1.35rem; }
+.mh-support__text { flex: 1 1 260px; }
+.mh-support__text strong { display: block; font-size: 1.1rem; color: #fff; }
+.mh-support__text p { margin-top: .2rem; font-size: .95rem; line-height: 1.55; }
