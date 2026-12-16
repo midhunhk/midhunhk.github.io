@@ -28,6 +28,27 @@
         })
     }
 
+    // Show the "Privacy & cookie settings" link only when Google's consent
+    // message (AdSense Privacy & messaging) is active and GDPR applies to the
+    // visitor. Elsewhere, or when the script is blocked, it stays hidden.
+    const consentLink = document.getElementById('mhConsentLink')
+    if (consentLink) {
+        window.googlefc = window.googlefc || {}
+        window.googlefc.callbackQueue = window.googlefc.callbackQueue || []
+        window.googlefc.callbackQueue.push({
+            'CONSENT_API_READY': () => {
+                if (typeof window.__tcfapi !== 'function') return
+                window.__tcfapi('addEventListener', 2.2, (tcData, success) => {
+                    if (success && tcData && tcData.gdprApplies) consentLink.hidden = false
+                })
+            }
+        })
+        consentLink.querySelector('a').addEventListener('click', (event) => {
+            event.preventDefault()
+            window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage)
+        })
+    }
+
     // Reveal elements as they scroll into view
     const items = document.querySelectorAll('.reveal')
     if (!('IntersectionObserver' in window)) {
