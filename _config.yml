@@ -25,13 +25,18 @@ author:
   email:             midhunhk at gmail.com
 
 # Custom vars
-version:             2.7.3
+version:             2.7.4
 github:
   repo:              https://github.com/midhunhk/midhunhk.github.io
 
 # Google services
 google_analytics: G-BERWJ12310
 google_adsense: ca-pub-8380411311279528
+# Ad slot for the mid-article ad. Defaults to the in-article slot used at the end of posts;
+# create a separate unit in AdSense to report on it on its own.
+# google_adsense_inline_slot: 
+# Ko-fi username (ko-fi.com/<username>). The support card and footer link only show when set.
+ko_fi: midhunhk
 
 header_pages:
   - blog/index.html

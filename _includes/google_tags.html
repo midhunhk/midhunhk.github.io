@@ -1,3 +1,9 @@
+{%- comment -%}
+  Analytics, AdSense and the consent banner only load on the live site (GitHub Pages builds
+  with JEKYLL_ENV=production). Local builds skip them, so testing does not count as page views
+  or ad impressions.
+{%- endcomment -%}
+{%- if jekyll.environment == "production" -%}
 <!--
   Google tags with consent handled by AdSense "Privacy & messaging" (Google's certified CMP).
   The European regulations message is configured and published in the AdSense dashboard,
@@ -43,3 +49,6 @@
 
 <!-- AdSense, which also serves the Privacy & messaging consent banner -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.google_adsense }}" crossorigin="anonymous"></script>
+{%- else -%}
+<!-- Google tags are not loaded in {{ jekyll.environment }} builds -->
+{%- endif -%}

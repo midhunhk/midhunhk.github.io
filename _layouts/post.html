@@ -14,6 +14,23 @@ layout: default
         {{ content | replace: '<p><em>', '<p class="mh-em-start"><em>' | replace: '</em></p>', '</em><span class="mh-em-end"></span></p>' }}
       </article>
 
+      {%- comment -%}
+        Mid-article ad. site.js moves it after an early paragraph of longer posts
+        and requests the ad; on short posts it is removed without a request.
+      {%- endcomment -%}
+      <div class="mh-ad mh-ad--inline" data-inline-ad hidden>
+        <span class="mh-ad__label">Advertisement</span>
+        <!-- midhunhk_com_in_article -->
+        <ins class="adsbygoogle"
+             style="display:block; text-align:center;"
+             data-ad-layout="in-article"
+             data-ad-format="fluid"
+             data-ad-client="{{ site.google_adsense }}"
+             data-ad-slot="{{ site.google_adsense_inline_slot | default: '8918794049' }}"></ins>
+      </div>
+
+      {% include support.html %}
+
       {% if page.previous or page.next %}
       <nav class="mh-post-nav mh-reset" aria-label="More articles">
         {% if page.previous %}

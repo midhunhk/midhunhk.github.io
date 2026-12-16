@@ -49,6 +49,20 @@
         })
     }
 
+    // Mid-article ad: place it after an early paragraph of longer posts only
+    const inlineAd = document.querySelector('[data-inline-ad]')
+    if (inlineAd) {
+        const article = document.querySelector('.blog-article-content')
+        const paragraphs = article ? article.querySelectorAll(':scope > p') : []
+        if (paragraphs.length >= 8) {
+            paragraphs[Math.max(2, Math.floor(paragraphs.length / 3))].after(inlineAd)
+            inlineAd.hidden = false
+            ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+        } else {
+            inlineAd.remove()
+        }
+    }
+
     // Reveal elements as they scroll into view
     const items = document.querySelectorAll('.reveal')
     if (!('IntersectionObserver' in window)) {

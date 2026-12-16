@@ -1,0 +1,11 @@
+{%- comment -%} Ko-fi support card, shown at the end of posts when site.ko_fi is set {%- endcomment -%}
+{% if site.ko_fi %}
+<div class="mh-support mh-reset">
+  <div class="mh-support__icon"><i class="fas fa-mug-hot"></i></div>
+  <div class="mh-support__text">
+    <strong>Enjoyed this article?</strong>
+    <p>If it helped you, you can buy me a coffee on Ko-fi. It keeps the blog and my apps going.</p>
+  </div>
+  <a class="mh-btn mh-btn--lime mh-btn--sm" href="https://ko-fi.com/{{ site.ko_fi }}" target="_blank" rel="noopener">Support on Ko-fi <i class="fas fa-arrow-right"></i></a>
+</div>
+{% endif %}
