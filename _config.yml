@@ -36,7 +36,7 @@ google_adsense: ca-pub-8380411311279528
 # create a separate unit in AdSense to report on it on its own.
 # google_adsense_inline_slot: 
 # Ko-fi username (ko-fi.com/<username>). The support card and footer link only show when set.
-ko_fi: 
+ko_fi: midhunhk
 
 header_pages:
   - blog/index.html
