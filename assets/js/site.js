@@ -57,6 +57,8 @@
         if (paragraphs.length >= 8) {
             paragraphs[Math.max(2, Math.floor(paragraphs.length / 3))].after(inlineAd)
             inlineAd.hidden = false
+            // Only now mark it as an ad slot, so earlier push() calls skip it while hidden
+            inlineAd.querySelector('.mh-ad__slot').classList.add('adsbygoogle')
             ;(window.adsbygoogle = window.adsbygoogle || []).push({})
         } else {
             inlineAd.remove()

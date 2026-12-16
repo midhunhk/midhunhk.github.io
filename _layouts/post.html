@@ -17,11 +17,13 @@ layout: default
       {%- comment -%}
         Mid-article ad. site.js moves it after an early paragraph of longer posts
         and requests the ad; on short posts it is removed without a request.
+        The slot only gets the `adsbygoogle` class once it is visible, so the
+        end-of-post ad's push() doesn't pick it up while it is still hidden.
       {%- endcomment -%}
       <div class="mh-ad mh-ad--inline" data-inline-ad hidden>
         <span class="mh-ad__label">Advertisement</span>
         <!-- midhunhk_com_in_article -->
-        <ins class="adsbygoogle"
+        <ins class="mh-ad__slot"
              style="display:block; text-align:center;"
              data-ad-layout="in-article"
              data-ad-format="fluid"
