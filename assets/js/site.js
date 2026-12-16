@@ -65,6 +65,18 @@
         }
     }
 
+    // Sidebar ad: only on desktop widths, where the sidebar is wide enough for 300x250
+    const sidebarAd = document.querySelector('[data-sidebar-ad]')
+    if (sidebarAd) {
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+            sidebarAd.hidden = false
+            sidebarAd.querySelector('.mh-ad__slot').classList.add('adsbygoogle')
+            ;(window.adsbygoogle = window.adsbygoogle || []).push({})
+        } else {
+            sidebarAd.remove()
+        }
+    }
+
     // Reveal elements as they scroll into view
     const items = document.querySelectorAll('.reveal')
     if (!('IntersectionObserver' in window)) {
