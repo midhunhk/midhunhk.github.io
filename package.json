@@ -1,6 +1,6 @@
 {
   "name": "midhunhk.github.io",
-  "version": "2.7.5",
+  "version": "2.7.6",
   "description": "Personal Portfolio and Blog",
   "dependencies": {
     "bulma": "^1.0.4"

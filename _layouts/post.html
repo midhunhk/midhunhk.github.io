@@ -61,6 +61,21 @@ layout: default
     </div>
 
     <div class="column is-4">
+      {%- if site.google_adsense_sidebar_slot -%}
+      {%- comment -%}
+        Sidebar ad (300x250), desktop only. It sits above the sticky aside so it
+        scrolls with the page. site.js shows it and requests the ad on wide screens,
+        and removes it elsewhere without a request.
+      {%- endcomment -%}
+      <div class="mh-ad mh-ad--sidebar" data-sidebar-ad hidden>
+        <span class="mh-ad__label">Advertisement</span>
+        <!-- midhunhk_com_post_sidebar -->
+        <ins class="mh-ad__slot"
+             style="display:inline-block;width:300px;height:250px"
+             data-ad-client="{{ site.google_adsense }}"
+             data-ad-slot="{{ site.google_adsense_sidebar_slot }}"></ins>
+      </div>
+      {%- endif %}
       <aside class="mh-aside mh-reset">
         {% assign words = page.content | number_of_words %}
         <div class="mh-aside-card">
