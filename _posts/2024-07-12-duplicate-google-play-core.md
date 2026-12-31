@@ -23,7 +23,7 @@ As per the latest Google Play policies, all Android apps on the Play Store must 
 ## Night 1
 However, a straight forward bump in the version proved unsuccessful as I started getting 'Duplicate class errors for many classes' in the library that was updated. There were some migration steps that were documented which were trivial.
 
-The error upon appliucation build looked something like this:
+The error upon application build looked something like this:
 ```
 Duplicate class com.google.android.play.core.listener.StateUpdatedListener found in modules 
 	core-1.6.1.aar -> jetified-core-1.6.1-runtime (com.google.android.play:core:1.6.1) and 
@@ -33,7 +33,7 @@ Clearly there is `com.google.android.play:core:1.6.1`, the old version and `com.
 
 Having double and triple checked the `build.gradle` file and not seeing `play:core:1.6.1` in sight, I suspected it was coming from my own library [lib-aeappps](https://github.com/midhunhk/lib-aeapps) which I carefully checked and published a [new version](https://jitpack.io/#midhunhk/lib-aeapps).
 
-It was late in the night, what started out as a quick fix had taken a few hours. The build was still failing, so I decided to continue the next day(evening/night).
+It was late in the night, what started out as a quick fix had taken a few hours. The build was still failing, so I decided to continue the next day.
 
 ## Night 2
 I backtracked my changes, went over the `google.play.core` upgrade documentation, even rebuilt [lib-aeappps](https://github.com/midhunhk/lib-aeapps) after ensuring it's dependencies were not exposed to consumer apps.
@@ -71,7 +71,7 @@ Frustrated, I posted a question on stack overflow in case some one else had face
 With that I shutdown for the night, hoping someone would take a look and provide a solution.
 
 ## Night 3
-The next day (night), and with no answers to my StackOverflow qurstion, I decided to continue the hunt for a solution myself. After going through the official gradle docs, I realized I could run the below command instead.
+The next night, and with no answers to my StackOverflow qurstion, I decided to continue the hunt for a solution myself. After going through the official gradle docs, I realized I could run the below command instead.
 
 `./gradlew -q app:dependencies`
 
@@ -109,7 +109,7 @@ implementation ('com.github.dnKaratzas:android-inapp-update:1.0.2') {
 Voila! the duplicate classes error on build is gone.
 
 ## Evening 4
-Sadly, the app crashes on startup in the Emulator, so it's time to take out the scissors/digital eraser.
+Sadly, the app crashes on startup in the Emulator, so it's time to take out the scissors.
 
 ```
 java.lang.NoSuchMethodError: No interface method getAppUpdateInfo()Lcom/google/android/play/core/tasks/Task; in class Lcom/google/android/play/core/appupdate/AppUpdateManager; or its super classes (declaration of 'com.google.android.play.core.appupdate.AppUpdateManager' appears in <dex file>)
